@@ -5,6 +5,7 @@ import ProtectedRoute from './components/ui/ProtectedRoute'
 import LoginPage from './pages/LoginPage'
 import RegisterPage from './pages/RegisterPage'
 import DashboardPage from './pages/DashboardPage'
+import AdminDashboardPage from './pages/AdminDashboardPage'
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -36,7 +37,7 @@ function App() {
               path="/admin/dashboard"
               element={
                 <ProtectedRoute requireAdmin>
-                  <div>Admin Dashboard (coming soon)</div>
+                  <AdminDashboardPage />
                 </ProtectedRoute>
               }
             />
