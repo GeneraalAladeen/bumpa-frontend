@@ -4,6 +4,7 @@ import { AuthProvider } from './context/AuthContext'
 import ProtectedRoute from './components/ui/ProtectedRoute'
 import LoginPage from './pages/LoginPage'
 import RegisterPage from './pages/RegisterPage'
+import DashboardPage from './pages/DashboardPage'
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -27,7 +28,7 @@ function App() {
               path="/dashboard"
               element={
                 <ProtectedRoute>
-                  <div>Dashboard (coming soon)</div>
+                  <DashboardPage />
                 </ProtectedRoute>
               }
             />
