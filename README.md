@@ -5,15 +5,44 @@ Frontend SPA for the Bumpa Loyalty Program built with React 19, Vite, and Tailwi
 
 ## Prerequisites
 
-Make sure Node.js is installed on your system (Node >= 20.x). To install Node visit `https://nodejs.org/en/download`.
+- Docker (recommended) — visit `https://docs.docker.com/desktop/` to install
+- Or Node.js >= 20.x — visit `https://nodejs.org/en/download` to install
 
 
-## Project Setup
+## Project Setup (Docker — Recommended)
+
+The frontend runs as part of the unified Docker setup from the backend repo. Both repos must be cloned as sibling directories:
+
+```
+parent-folder/
+  bumpa-backend/
+  bumpa-frontend/
+```
+
+Clone both repos
+
+```sh
+git clone git@github.com:GeneraalAladeen/bumpa-backend.git
+git clone git@github.com:GeneraalAladeen/bumpa-frontend.git
+```
+
+Follow the backend setup instructions in the [bumpa-backend README](https://github.com/GeneraalAladeen/bumpa-backend#readme) to configure `.env`, install dependencies, and run migrations. Then from the `bumpa-backend` folder:
+
+```sh
+docker compose up -d
+```
+
+This starts the frontend alongside all backend services. The app will be available at `http://localhost:5173` with hot-reload enabled — file changes on your host machine are reflected in the browser automatically.
+
+
+## Project Setup (Local)
+
+If you prefer to run the frontend without Docker:
 
 Clone the repository
 
 ```sh
-git clone <repository-url>
+git clone git@github.com:GeneraalAladeen/bumpa-frontend.git
 ```
 
 Switch to repo folder
@@ -40,8 +69,7 @@ Set `VITE_BACKEND_BASE_URL` to the backend URL. The backend should be running on
 VITE_BACKEND_BASE_URL=http://localhost:8002
 ```
 
-
-## Start Application
+Start the application
 
 ```sh
 npm run dev
@@ -104,27 +132,6 @@ Cashback amounts and percentages are pulled directly from the backend's loyalty 
 
 ### Admin Pagination
 The admin user table uses simple Previous/Next pagination rather than numbered pages. This aligns with the backend's `simplePaginate` which avoids an expensive `COUNT(*)` query. The tradeoff is that users can't jump to a specific page or see the total count, but for an admin panel this is usually acceptable and the performance benefit is worth it at scale.
-
-
-## Running with Docker
-
-The frontend can also be run as part of the unified Docker setup from the backend repo. Both repos must be sibling directories:
-
-```
-parent-folder/
-  bumpa-backend/
-  bumpa-frontend/
-```
-
-From the `bumpa-backend` folder, run:
-
-```sh
-docker compose up -d
-```
-
-This starts the frontend alongside all backend services. The app will be available at `http://localhost:5173` with hot-reload enabled — file changes on your host machine are reflected in the browser automatically.
-
-If you prefer to run the frontend locally without Docker, use the standard `npm run dev` setup described above.
 
 
 ## Testing
