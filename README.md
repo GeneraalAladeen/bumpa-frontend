@@ -94,6 +94,18 @@ You can also register a new user via the `/register` page if you want to test th
 - User detail modal with full achievement and badge breakdown
 
 
+## Design Choices
+
+### Polling for Achievement Unlocks
+After a purchase, the backend processes achievement and badge unlocks asynchronously via queued listeners. Since the frontend doesn't know exactly when the queue finishes, the dashboard polls the achievements API every 2 seconds (up to 20 seconds) after a purchase that crosses an achievement threshold. Non-threshold purchases skip polling and just do a single refetch. A better approach would be **WebSockets or webhooks** — the backend could broadcast an event (e.g. via Laravel Echo + Pusher) when an achievement is unlocked, and the frontend would listen for it in real time. This wasn't implemented in this project to keep the scope focused, but it would eliminate the polling delay and reduce unnecessary API calls.
+
+### Cashback Display
+Cashback amounts and percentages are pulled directly from the backend's loyalty progress endpoint. The cashback rate is determined by the user's highest unlocked achievement — the backend's `MockPaystackGateway` simulates an 80% success rate for disbursements, so some transactions will show as "failed" in the transaction history. This is intentional to demonstrate how the system handles partial failures from a payment provider.
+
+### Admin Pagination
+The admin user table uses simple Previous/Next pagination rather than numbered pages. This aligns with the backend's `simplePaginate` which avoids an expensive `COUNT(*)` query. The tradeoff is that users can't jump to a specific page or see the total count, but for an admin panel this is usually acceptable and the performance benefit is worth it at scale.
+
+
 ## Testing
 
 Run component tests (Vitest):
