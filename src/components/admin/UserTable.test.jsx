@@ -4,8 +4,8 @@ import UserTable from './UserTable'
 
 describe('UserTable', () => {
   const users = [
-    { user_id: 1, name: 'John Doe', email: 'john@example.com', total_purchases: 10, achievements_count: 3, current_badge: 'Advanced' },
-    { user_id: 2, name: 'Jane Smith', email: 'jane@example.com', total_purchases: 2, achievements_count: 1, current_badge: 'Beginner' },
+    { id: 1, name: 'John Doe', email: 'john@example.com', total_purchases: 10, achievements_count: 3, current_badge: 'Advanced' },
+    { id: 2, name: 'Jane Smith', email: 'jane@example.com', total_purchases: 2, achievements_count: 1, current_badge: 'Beginner' },
   ]
 
   it('renders all users in the table', () => {
@@ -55,7 +55,7 @@ describe('UserTable', () => {
   })
 
   it('shows None when user has no badge', () => {
-    const noBadgeUsers = [{ user_id: 3, name: 'New User', email: 'new@example.com', total_purchases: 0, achievements_count: 0, current_badge: null }]
+    const noBadgeUsers = [{ id: 3, name: 'New User', email: 'new@example.com', total_purchases: 0, achievements_count: 0, current_badge: null }]
     render(
       <UserTable
         users={noBadgeUsers}

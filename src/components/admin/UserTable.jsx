@@ -38,7 +38,7 @@ export default function UserTable({ users, sortField, sortDirection, onSort, onR
         <tbody>
           {users.map((user) => (
             <tr
-              key={user.user_id}
+              key={user.id}
               className="border-b border-gray-100 hover:bg-gray-50 cursor-pointer transition"
               onClick={() => onRowClick(user)}
             >

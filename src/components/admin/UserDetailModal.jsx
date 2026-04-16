@@ -10,9 +10,9 @@ const badgeColors = {
 
 export default function UserDetailModal({ user, onClose }) {
   const { data, isLoading } = useQuery({
-    queryKey: ['admin-user-detail', user.user_id],
+    queryKey: ['admin-user-detail', user.id],
     queryFn: async () => {
-      const res = await getUserAchievements(user.user_id)
+      const res = await getUserAchievements(user.id)
       return res.data.data
     },
   })
