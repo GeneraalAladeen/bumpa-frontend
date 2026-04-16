@@ -1,30 +1,3 @@
-function Particle({ index }) {
-  const colors = ['#6366f1', '#8b5cf6', '#ec4899', '#f59e0b', '#10b981', '#3b82f6']
-  const color = colors[index % colors.length]
-  const angle = (index * 360) / 20
-  const distance = 60 + Math.random() * 80
-  const x = Math.cos((angle * Math.PI) / 180) * distance
-  const y = Math.sin((angle * Math.PI) / 180) * distance
-  const size = 4 + Math.random() * 6
-  const delay = Math.random() * 0.3
-
-  return (
-    <div
-      className="absolute rounded-full animate-confetti-particle"
-      style={{
-        width: size,
-        height: size,
-        backgroundColor: color,
-        left: '50%',
-        top: '50%',
-        '--tx': `${x}px`,
-        '--ty': `${y}px`,
-        animationDelay: `${delay}s`,
-      }}
-    />
-  )
-}
-
 export default function AchievementUnlockAnimation({ achievement, onClose }) {
   return (
     <div
@@ -48,10 +21,6 @@ export default function AchievementUnlockAnimation({ achievement, onClose }) {
             You now earn {achievement.cashback_percentage}% cashback!
           </p>
         </div>
-
-        {Array.from({ length: 20 }).map((_, i) => (
-          <Particle key={i} index={i} />
-        ))}
       </div>
     </div>
   )
