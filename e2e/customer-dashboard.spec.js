@@ -32,9 +32,9 @@ test.describe('Customer Dashboard Flow', () => {
 
   test('navigates between login and register pages', async ({ page }) => {
     await page.goto('/login')
-    await page.getByText('Sign up').click()
+    await page.getByRole('link', { name: 'Sign up' }).click()
     await expect(page).toHaveURL(/\/register/)
-    await page.getByText('Sign in').click()
+    await page.getByRole('link', { name: 'Sign in' }).click()
     await expect(page).toHaveURL(/\/login/)
   })
 })

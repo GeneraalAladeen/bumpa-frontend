@@ -9,7 +9,7 @@ export default function SimulatePurchaseButton({ onPurchaseComplete }) {
     setLoading(true)
     try {
       await simulatePurchase(parseFloat(amount))
-      onPurchaseComplete?.()
+      await onPurchaseComplete?.()
     } catch (err) {
       console.error('Purchase failed:', err)
     } finally {

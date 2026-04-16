@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react'
+import { useState, useRef } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useAuth } from '../context/AuthContext'
 import { getUserAchievements } from '../api/loyalty'
@@ -15,39 +15,64 @@ export default function DashboardPage() {
   const queryClient = useQueryClient()
   const [newAchievements, setNewAchievements] = useState([])
   const [showAnimation, setShowAnimation] = useState(null)
-  const [prevAchievementIds, setPrevAchievementIds] = useState(null)
+  const dataRef = useRef(null)
 
   const { data, isLoading, error } = useQuery({
     queryKey: ['loyalty', user?.id],
     queryFn: async () => {
       const res = await getUserAchievements(user.id)
-      return res.data.data
+      const result = res.data.data
+      dataRef.current = result
+      return result
     },
     enabled: !!user?.id,
   })
 
-  const handlePurchaseComplete = useCallback(() => {
-    if (data) {
-      setPrevAchievementIds(
-        data.unlocked_achievements.map((a) => a.id)
-      )
-    }
+  const handlePurchaseComplete = async () => {
+    const previousIds = dataRef.current
+      ? dataRef.current.unlocked_achievements.map((a) => a.id)
+      : []
+    const previousPurchases = dataRef.current?.total_purchases ?? 0
 
-    setTimeout(() => {
-      queryClient.invalidateQueries({ queryKey: ['loyalty', user?.id] }).then(() => {
-        const freshData = queryClient.getQueryData(['loyalty', user?.id])
-        if (freshData && prevAchievementIds) {
-          const newlyUnlocked = freshData.all_achievements.filter(
-            (a) => a.unlocked && !prevAchievementIds.includes(a.id)
-          )
-          if (newlyUnlocked.length > 0) {
-            setNewAchievements(newlyUnlocked.map((a) => a.id))
-            setShowAnimation(newlyUnlocked[0])
-          }
-        }
-      })
-    }, 1500)
-  }, [data, prevAchievementIds, queryClient, user?.id])
+    // Initial fetch to get updated purchase count
+    await new Promise((resolve) => setTimeout(resolve, 1000))
+    const initialRes = await getUserAchievements(user.id)
+    const initialData = initialRes.data.data
+    dataRef.current = initialData
+    queryClient.setQueryData(['loyalty', user?.id], initialData)
+
+    // Check if a threshold was likely crossed
+    const thresholds = initialData.all_achievements
+      .filter((a) => !previousIds.includes(a.id))
+      .map((a) => a.required_purchase_count)
+    const newCount = initialData.total_purchases
+    const mayCrossThreshold = thresholds.some((t) => previousPurchases < t && newCount >= t)
+
+    if (!mayCrossThreshold) return
+
+    // Poll for the queue to process achievement unlocks
+    const maxAttempts = 10
+    const pollInterval = 2000
+
+    for (let attempt = 0; attempt < maxAttempts; attempt++) {
+      await new Promise((resolve) => setTimeout(resolve, pollInterval))
+
+      const res = await getUserAchievements(user.id)
+      const freshData = res.data.data
+      dataRef.current = freshData
+      queryClient.setQueryData(['loyalty', user?.id], freshData)
+
+      const newlyUnlocked = freshData.all_achievements.filter(
+        (a) => a.unlocked && !previousIds.includes(a.id)
+      )
+
+      if (newlyUnlocked.length > 0) {
+        setNewAchievements(newlyUnlocked.map((a) => a.id))
+        setShowAnimation(newlyUnlocked[0])
+        return
+      }
+    }
+  }
 
   if (isLoading) {
     return (
