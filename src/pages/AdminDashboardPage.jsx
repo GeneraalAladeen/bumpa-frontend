@@ -44,7 +44,6 @@ export default function AdminDashboardPage() {
   }
 
   const users = data?.data || []
-  const meta = data?.meta || {}
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -108,10 +107,10 @@ export default function AdminDashboardPage() {
                 onRowClick={setSelectedUser}
               />
 
-              {meta.last_page > 1 && (
+              {(page > 1 || data?.links?.next) && (
                 <div className="p-4 border-t border-gray-200 flex items-center justify-between">
                   <p className="text-sm text-gray-500">
-                    Showing {meta.from}-{meta.to} of {meta.total} users
+                    Page {page}
                   </p>
                   <div className="flex gap-2">
                     <button
@@ -121,12 +120,9 @@ export default function AdminDashboardPage() {
                     >
                       Previous
                     </button>
-                    <span className="px-3 py-1.5 text-sm text-gray-600">
-                      Page {meta.current_page} of {meta.last_page}
-                    </span>
                     <button
-                      onClick={() => setPage((p) => Math.min(meta.last_page, p + 1))}
-                      disabled={page === meta.last_page}
+                      onClick={() => setPage((p) => p + 1)}
+                      disabled={!data?.links?.next}
                       className="px-3 py-1.5 border border-gray-300 rounded-lg text-sm hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition"
                     >
                       Next
