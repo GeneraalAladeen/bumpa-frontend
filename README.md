@@ -74,6 +74,8 @@ password
 
 Admin users are redirected to `/admin/dashboard` on login. Regular users go to `/dashboard`.
 
+You can also register a new user via the `/register` page if you want to test the full loyalty journey from the beginning with zero purchases. Once on the dashboard, use the **Simulate Purchase** button to create mock purchases — each click sends a purchase to the backend, which triggers the event-driven loyalty system to check for new achievement and badge unlocks. When a purchase crosses an achievement threshold, a celebration popup appears on screen.
+
 
 ## Features
 
@@ -83,8 +85,8 @@ Admin users are redirected to `/admin/dashboard` on login. Regular users go to `
 - Progress bars for next achievement and next badge
 - Cashback summary (current rate + total earned)
 - Recent cashback transaction history
-- Simulate Purchase button to trigger loyalty events
-- Confetti animation when achievements are unlocked
+- Simulate Purchase button to trigger loyalty events (polls for queue-processed achievement unlocks)
+- Celebration popup when achievements are unlocked (dismissed manually by the user)
 
 ### Admin Panel (`/admin/dashboard`)
 - Paginated user table with server-side search
