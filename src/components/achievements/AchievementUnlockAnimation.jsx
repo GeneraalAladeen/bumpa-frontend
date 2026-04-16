@@ -1,5 +1,3 @@
-import { useEffect, useState } from 'react'
-
 function Particle({ index }) {
   const colors = ['#6366f1', '#8b5cf6', '#ec4899', '#f59e0b', '#10b981', '#3b82f6']
   const color = colors[index % colors.length]
@@ -28,22 +26,19 @@ function Particle({ index }) {
 }
 
 export default function AchievementUnlockAnimation({ achievement, onClose }) {
-  const [visible, setVisible] = useState(true)
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setVisible(false)
-      onClose?.()
-    }, 3000)
-    return () => clearTimeout(timer)
-  }, [onClose])
-
-  if (!visible) return null
-
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 animate-fade-in">
-      <div className="relative">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 animate-fade-in"
+      onClick={onClose}
+    >
+      <div className="relative" onClick={(e) => e.stopPropagation()}>
         <div className="relative z-10 bg-white rounded-2xl shadow-2xl p-8 text-center animate-scale-in max-w-sm mx-4">
+          <button
+            onClick={onClose}
+            className="absolute top-3 right-3 text-gray-400 hover:text-gray-600 text-xl leading-none"
+          >
+            &times;
+          </button>
           <div className="w-20 h-20 bg-indigo-600 text-white rounded-full flex items-center justify-center text-3xl font-bold mx-auto mb-4">
             {achievement.required_purchase_count}
           </div>
