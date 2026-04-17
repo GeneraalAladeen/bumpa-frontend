@@ -26,6 +26,18 @@ git clone git@github.com:GeneraalAladeen/bumpa-backend.git
 git clone git@github.com:GeneraalAladeen/bumpa-frontend.git
 ```
 
+Switch to the frontend folder
+
+```sh
+cd bumpa-frontend
+```
+
+Copy the env file
+
+```sh
+cp .env.example .env
+```
+
 Follow the backend setup instructions in the [bumpa-backend README](https://github.com/GeneraalAladeen/bumpa-backend#readme) to configure `.env`, install dependencies, and run migrations. Then from the `bumpa-backend` folder:
 
 ```sh
